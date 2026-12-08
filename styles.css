@@ -32,17 +32,17 @@ main {
     box-sizing: border-box;
 }
 
-/* Page 1: the video fills the whole right half of the page */
+/* Page 1: the video fills the whole left half of the page */
 main.right {
     max-width: none;
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     padding: 0;
 }
 
 .video-side {
     width: 50%;
-    border-left: 3px solid #F25C05;
+    border-right: 3px solid #F25C05;
 }
 
 .video-side iframe {
@@ -57,7 +57,7 @@ main.right {
 @media (max-width: 700px) {
     .video-side {
         width: 100%;
-        border-left: 0;
+        border-right: 0;
     }
 }
 
