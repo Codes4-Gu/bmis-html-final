@@ -32,6 +32,21 @@ main {
     box-sizing: border-box;
 }
 
+/* Page 1: videos sit on the right, centered top to bottom */
+main.right {
+    max-width: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+main.right ul {
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+}
+
 ul {
     list-style: none;
     padding: 0;
