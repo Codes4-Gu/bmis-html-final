@@ -46,6 +46,17 @@ li a {
     color: #F25C05;
 }
 
+/* clickable video pictures */
+.video-thumb {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border: 3px solid #F25C05;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
 footer {
     text-align: center;
     padding: 20px;
