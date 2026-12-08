@@ -32,19 +32,33 @@ main {
     box-sizing: border-box;
 }
 
-/* Page 1: videos sit on the right, centered top to bottom */
+/* Page 1: the video fills the whole right half of the page */
 main.right {
     max-width: none;
     display: flex;
     justify-content: flex-end;
-    align-items: center;
-    padding: 20px 40px;
+    padding: 0;
 }
 
-main.right ul {
+.video-side {
+    width: 50%;
+    border-left: 3px solid #F25C05;
+}
+
+.video-side iframe {
     width: 100%;
-    max-width: 560px;
-    margin: 0;
+    height: 100%;
+    min-height: 300px;
+    border: 0;
+    display: block;
+}
+
+/* on a phone the video takes the full width */
+@media (max-width: 700px) {
+    .video-side {
+        width: 100%;
+        border-left: 0;
+    }
 }
 
 ul {
