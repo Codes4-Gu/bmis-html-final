@@ -23,16 +23,16 @@
         <iframe id="video1" src="https://www.youtube.com/embed/4Jl4HyTdWv0?enablejsapi=1" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <div class="video-side">
-        <iframe src="https://www.youtube.com/embed/--RChZevFgY" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe id="video2" src="https://www.youtube.com/embed/--RChZevFgY?enablejsapi=1" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
 </main>
 
 <footer>Christopher Mitchell</footer>
 
-<!-- Plays Video 1 at 2x speed (the fastest YouTube allows) -->
+<!-- Plays both videos at 2x speed (the fastest YouTube allows) -->
 <script>
-    function onYouTubeIframeAPIReady() {
-        new YT.Player('video1', {
+    function setUpTwoX(id) {
+        new YT.Player(id, {
             events: {
                 onReady: function (event) {
                     event.target.setPlaybackRate(2);
@@ -45,6 +45,10 @@
                 }
             }
         });
+    }
+    function onYouTubeIframeAPIReady() {
+        setUpTwoX('video1');
+        setUpTwoX('video2');
     }
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
