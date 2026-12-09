@@ -41,15 +41,46 @@ main.right {
 }
 
 .statement {
-    text-align: center;
-    padding: 30px 20px 10px 20px;
+    max-width: 900px;
+    width: 100%;
+    margin: 30px auto 10px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
-.statement p {
-    margin: 0 auto;
-    max-width: 800px;
-    font-size: 22px;
-    line-height: 1.5;
+.statement h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 24px;
+    margin: 0 0 18px 0;
+}
+
+.statement dl {
+    margin: 0;
+}
+
+/* each of the three lines sits in its own soft orange box */
+.statement .line {
+    background-color: #FFF4EC;
+    border-left: 5px solid #F25C05;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.statement dt {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+/* dark gray body text is easier to read than orange */
+.statement dd {
+    margin: 0;
+    color: #333333;
+    font-size: 17px;
+    line-height: 1.55;
 }
 
 .videos {
