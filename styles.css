@@ -261,3 +261,121 @@ footer {
     padding: 20px;
     border-top: 1px solid #cccccc;
 }
+
+/* =====================================================================
+   Interactive touches (used with site.js)
+   ===================================================================== */
+
+/* icons next to section headings */
+.icon svg {
+    width: 26px;
+    height: 26px;
+    vertical-align: -4px;
+    margin-right: 10px;
+    fill: none;
+    stroke: #F25C05;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* sections fade up as they scroll into view */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* boxes lift a little on hover */
+.statement .line,
+.prompts li,
+.video-side iframe {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statement .line:hover,
+.prompts li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(242, 92, 5, 0.18);
+}
+
+.video-side iframe:hover {
+    transform: scale(1.015);
+    box-shadow: 0 8px 22px rgba(242, 92, 5, 0.25);
+}
+
+.button {
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* chart bars grow in */
+.bar {
+    transition: width 1.2s ease;
+}
+
+/* copy buttons on the example prompts */
+.prompts li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.copy-btn {
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    color: #F25C05;
+    border: 2px solid #F25C05;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.copy-btn:hover,
+.copy-btn.copied {
+    background-color: #F25C05;
+    color: #FFFFFF;
+}
+
+/* back-to-top button */
+#to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background-color: #F25C05;
+    color: #FFFFFF;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* turn off motion for people who ask their device for less of it */
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .bar, .statement .line, .prompts li,
+    .video-side iframe, .button, #to-top {
+        transition: none;
+    }
+}
