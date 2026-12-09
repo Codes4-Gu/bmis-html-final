@@ -8,19 +8,98 @@ body {
 }
 
 header {
+    position: relative;
+    overflow: hidden;
     text-align: center;
-    padding: 30px 20px 10px 20px;
-    border-bottom: 1px solid #cccccc;
+    padding: 44px 20px 26px 20px;
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #F25C05, #FF8A3D, #D94A00, #F25C05);
+    background-size: 300% 300%;
+    animation: header-shift 14s ease infinite;
+    box-shadow: 0 4px 18px rgba(242, 92, 5, 0.3);
 }
 
+@keyframes header-shift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 48px;
+    letter-spacing: 2px;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* tagline that types itself out */
+.tagline {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 16px 0;
+    font-size: 18px;
+    min-height: 1.4em;
+    opacity: 0.95;
+}
+
+.tagline.typing::after {
+    content: "|";
+    margin-left: 2px;
+    animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* floating code symbols behind the title */
+.floater {
+    position: absolute;
+    bottom: -40px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    color: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15%  { opacity: 0.22; }
+    85%  { opacity: 0.22; }
+    100% { transform: translateY(-260px) rotate(20deg); opacity: 0; }
+}
+
+/* menu: pill buttons, the current page is filled in */
 nav {
-    margin: 10px 0 10px 0;
+    position: relative;
+    z-index: 1;
+    margin: 0;
 }
 
 nav a {
-    color: #F25C05;
+    display: inline-block;
+    color: #FFFFFF;
     font-weight: bold;
-    margin: 0 12px;
+    text-decoration: none;
+    margin: 4px 6px;
+    padding: 8px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+nav a.active {
+    background-color: #FFFFFF;
+    color: #F25C05;
 }
 
 main {
@@ -374,6 +453,8 @@ footer {
 
 /* turn off motion for people who ask their device for less of it */
 @media (prefers-reduced-motion: reduce) {
+    header, .tagline.typing::after { animation: none; }
+    .floater { display: none; }
     .reveal, .bar, .statement .line, .prompts li,
     .video-side iframe, .button, #to-top {
         transition: none;

@@ -73,7 +73,42 @@
         item.appendChild(button);
     });
 
-    // 4. Back-to-top button
+    // 4. Header: tagline types itself out
+    var tagline = document.querySelector('.tagline');
+    if (tagline && !reduceMotion) {
+        var full = tagline.dataset.text || tagline.textContent;
+        var i = 0;
+        tagline.textContent = '';
+        tagline.classList.add('typing');
+        (function typeNext() {
+            tagline.textContent = full.slice(0, i);
+            i++;
+            if (i <= full.length) {
+                setTimeout(typeNext, 55);
+            } else {
+                setTimeout(function () { tagline.classList.remove('typing'); }, 2500);
+            }
+        })();
+    }
+
+    // 5. Header: code symbols float up behind the title
+    var header = document.querySelector('header');
+    if (header && !reduceMotion) {
+        var symbols = ['</>', '{ }', 'AI', '01', '( )', ';', '#', '=>', '[ ]', '</>'];
+        symbols.forEach(function (sym, n) {
+            var f = document.createElement('span');
+            f.className = 'floater';
+            f.setAttribute('aria-hidden', 'true');
+            f.textContent = sym;
+            f.style.left = (5 + n * 9.5) + '%';
+            f.style.fontSize = (14 + (n * 7) % 14) + 'px';
+            f.style.animationDuration = (9 + (n * 3) % 7) + 's';
+            f.style.animationDelay = (-(n * 1.7)) + 's';
+            header.appendChild(f);
+        });
+    }
+
+    // 6. Back-to-top button
     var toTop = document.createElement('button');
     toTop.id = 'to-top';
     toTop.type = 'button';
