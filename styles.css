@@ -32,16 +32,22 @@ main {
     box-sizing: border-box;
 }
 
-/* Page 1: the video fills the whole left half of the page */
+/* Page 1: Video 1 fills the left half, Video 2 fills the right half */
 main.right {
     max-width: none;
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-start;
     padding: 0;
 }
 
 .video-side {
     width: 50%;
+    box-sizing: border-box;
+}
+
+/* orange line between the two videos */
+.video-side:first-child {
     border-right: 3px solid #F25C05;
 }
 
@@ -57,7 +63,10 @@ main.right {
 @media (max-width: 700px) {
     .video-side {
         width: 100%;
+    }
+    .video-side:first-child {
         border-right: 0;
+        border-bottom: 3px solid #F25C05;
     }
 }
 
