@@ -32,41 +32,58 @@ main {
     box-sizing: border-box;
 }
 
-/* Page 1: Video 1 fills the left half, Video 2 fills the right half */
+/* Page 1: statement on top, two smaller videos near the bottom */
 main.right {
     max-width: none;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    flex-direction: column;
     padding: 0;
 }
 
-.video-side {
-    width: 50%;
-    box-sizing: border-box;
+.statement {
+    text-align: center;
+    padding: 30px 20px 10px 20px;
 }
 
-/* orange line between the two videos */
-.video-side:first-child {
-    border-right: 3px solid #F25C05;
+.statement p {
+    margin: 0 auto;
+    max-width: 800px;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.videos {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;   /* pushes the videos toward the bottom */
+    padding-bottom: 30px;
+}
+
+/* each side is half the page, with its video centered in it */
+.video-side {
+    width: 50%;
+    display: flex;
+    justify-content: center;
 }
 
 .video-side iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-    border: 0;
+    width: 80%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 3px solid #F25C05;
+    border-radius: 8px;
     display: block;
 }
 
-/* on a phone the video takes the full width */
+/* on a phone the videos stack and take the full width */
 @media (max-width: 700px) {
     .video-side {
         width: 100%;
+        margin-bottom: 20px;
     }
-    .video-side:first-child {
-        border-right: 0;
-        border-bottom: 3px solid #F25C05;
+    .video-side iframe {
+        width: 92%;
     }
 }
 
