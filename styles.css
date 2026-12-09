@@ -188,6 +188,67 @@ main.right {
     font-size: 17px;
 }
 
+/* speed comparison chart */
+.chart-intro {
+    color: #333333;
+    font-size: 17px;
+    margin: 0 0 18px 0;
+}
+
+.chart {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    margin: 14px 0;
+}
+
+.bar-label {
+    width: 150px;
+    flex-shrink: 0;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.bar-label span {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #777777;
+}
+
+.bar-track {
+    flex: 1;
+}
+
+.bar {
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 12px 10px;
+    border-radius: 6px;
+    text-align: right;
+    box-sizing: border-box;
+    min-width: 70px;
+}
+
+.bar.hand {
+    background-color: #9A9A9A;
+}
+
+.bar.ai {
+    background-color: #F25C05;
+}
+
+.chart-result {
+    color: #333333;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
 /* placeholder text still to be filled in */
 .todo,
 .statement dd.todo {
