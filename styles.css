@@ -335,6 +335,30 @@ main.right {
     font-style: italic;
 }
 
+/* How this site was made */
+.made-with {
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto 0 auto;
+    padding: 18px 22px;
+    box-sizing: border-box;
+    border: 1px dashed #F25C05;
+    border-radius: 8px;
+}
+
+.made-with h3 {
+    margin: 0 0 8px 0;
+    font-size: 17px;
+}
+
+.made-with ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
 footer {
     text-align: center;
     padding: 20px;
