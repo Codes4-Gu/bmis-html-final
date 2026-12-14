@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Christopher Mitchell">
-<title>BMIS Final - Home</title>
-<link rel="stylesheet" href="styles.css?v=10">
+<title>Christopher Mitchell - BMIS 235 Final</title>
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
 <header>
-    <h1>BMIS Final</h1>
+    <h1>Christopher Mitchell</h1>
+    <p class="subtitle">BMIS 235 &middot; Final Project</p>
     <p class="tagline" data-text="Coding by hand vs. Coding with AI">Coding by hand vs. Coding with AI</p>
     <nav>
         <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="solution.html">Solution Guide</a>
+        <a href="takeaways.html">Takeaways</a>
     </nav>
 </header>
 
-<main class="right">
-    <!-- THE PROBLEM: written by Christopher Mitchell, word for word -->
-    <section class="statement">
-        <h2><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg></span>The Problem</h2>
+<main class="home">
+    <!-- Slide layout: the problem on the left, two cards on the right -->
+    <div class="home-body">
+        <!-- THE PROBLEM: written by Christopher Mitchell, word for word -->
+        <section class="statement problem">
+            <h2><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg></span>The Problem</h2>
         <dl>
             <div class="line">
                 <dt>The Problem:</dt>
@@ -36,29 +40,22 @@
                 <dd>I know the resolution with AI being used in business would work because sources all across the world show increases in time and creation when using AI as a tool when coding.</dd>
             </div>
         </dl>
-    </section>
+        </section>
 
-    <!-- THE SOLUTION -->
-    <section class="section">
-        <h2><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>The Solution</h2>
-        <p class="solution-text">The solution to the problem at hand in the business industry is to use creative AI tools like <a href="https://claude.com/claude-code" target="_blank">Claude Code</a> to help with cost and time management.</p>
-        <p class="solution-links">
-            <a class="button" href="https://claude.com/claude-code" target="_blank">Try Claude Code</a>
-            <a class="button outline" href="solution.html">See the full solution</a>
-        </p>
-    </section>
-
-    <!-- Video 1 on the left, Video 2 on the right -->
-    <div class="videos">
-        <div class="video-side">
-            <iframe id="video1" src="https://www.youtube.com/embed/4Jl4HyTdWv0?enablejsapi=1" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <div class="video-side">
-            <iframe id="video2" src="https://www.youtube.com/embed/--RChZevFgY?enablejsapi=1" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <!-- THE SOLUTION and TAKEAWAYS cards -->
+        <div class="cards">
+            <a class="card" href="solution.html">
+                <h3>The solution &rarr;</h3>
+                <p>Use creative AI tools like Claude Code to save cost and time. See the guide, prompts, videos and my speed test.</p>
+            </a>
+            <a class="card" href="takeaways.html">
+                <h3>Takeaways &rarr;</h3>
+                <p>What I learned, and what was hardest.</p>
+            </a>
         </div>
     </div>
 
-    <!-- DID IT WORK? Fill in after testing -->
+    <!-- DID IT WORK? -->
     <section class="statement">
         <h2><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>Did It Work?</h2>
         <dl>
@@ -91,32 +88,9 @@
     </ul>
 </section>
 
+
 <footer>Christopher Mitchell</footer>
 
-<!-- Plays both videos at 2x speed (the fastest YouTube allows) -->
-<script>
-    function setUpTwoX(id) {
-        new YT.Player(id, {
-            events: {
-                onReady: function (event) {
-                    event.target.setPlaybackRate(2);
-                },
-                onStateChange: function (event) {
-                    if (event.data === YT.PlayerState.PLAYING &&
-                        event.target.getPlaybackRate() !== 2) {
-                        event.target.setPlaybackRate(2);
-                    }
-                }
-            }
-        });
-    }
-    function onYouTubeIframeAPIReady() {
-        setUpTwoX('video1');
-        setUpTwoX('video2');
-    }
-</script>
-<script src="https://www.youtube.com/iframe_api"></script>
-
-<script src="site.js?v=9"></script>
+<script src="site.js?v=11"></script>
 </body>
 </html>

@@ -335,6 +335,110 @@ main.right {
     font-style: italic;
 }
 
+/* =====================================================================
+   Slide layout (matches the final presentation template)
+   ===================================================================== */
+
+main.home,
+main.solution-page,
+main.takeaways-page {
+    max-width: none;
+    padding: 0 0 10px 0;
+}
+
+/* small line under the big name in the header */
+.subtitle {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 0 0;
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* home: the problem on the left, two cards on the right */
+.home-body {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 36px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px 10px 30px;
+    box-sizing: border-box;
+}
+
+.home-body .statement.problem {
+    max-width: none;
+    margin: 20px 0;
+    padding: 0;
+}
+
+.home-body .statement.problem h2 {
+    text-align: left;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.card {
+    display: block;
+    text-decoration: none;
+    color: #333333;
+    border: 3px solid #F25C05;
+    border-radius: 12px;
+    padding: 26px 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(242, 92, 5, 0.25);
+    background-color: #FFF4EC;
+}
+
+.card h3 {
+    margin: 0 0 8px 0;
+    color: #F25C05;
+    font-size: 26px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* videos on the Solution Guide page */
+main.solution-page .videos {
+    max-width: 1150px;
+    margin: 20px auto 0 auto;
+    padding-bottom: 10px;
+}
+
+/* back link on the Solution Guide and Takeaways pages */
+.back-wrap {
+    max-width: 900px;
+    margin: 20px auto 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.back {
+    color: #F25C05;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .home-body {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px 20px;
+    }
+}
+
 /* How this site was made */
 .made-with {
     max-width: 900px;
@@ -483,4 +587,9 @@ footer {
     .video-side iframe, .button, #to-top {
         transition: none;
     }
+}
+
+/* space between the name line and the menu on pages without a tagline */
+.subtitle + nav {
+    margin-top: 16px;
 }

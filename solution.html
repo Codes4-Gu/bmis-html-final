@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Christopher Mitchell">
-<title>BMIS Final - Solution Guide</title>
-<link rel="stylesheet" href="styles.css?v=10">
+<title>The Solution - Christopher Mitchell</title>
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
 <header>
-    <h1>BMIS Final</h1>
-    <p class="tagline" data-text="Coding by hand vs. Coding with AI">Coding by hand vs. Coding with AI</p>
+    <h1>The Solution</h1>
+    <p class="subtitle">Christopher Mitchell</p>
     <nav>
         <a href="index.html">Home</a>
         <a href="solution.html" class="active" aria-current="page">Solution Guide</a>
+        <a href="takeaways.html">Takeaways</a>
     </nav>
 </header>
 
@@ -26,6 +27,17 @@
             <a class="button" href="https://claude.com/claude-code" target="_blank">Try Claude Code</a>
         </p>
     </section>
+
+    <!-- Video 1 on the left, Video 2 on the right -->
+    <div class="videos">
+        <div class="video-side">
+            <iframe id="video1" src="https://www.youtube.com/embed/4Jl4HyTdWv0?enablejsapi=1" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-side">
+            <iframe id="video2" src="https://www.youtube.com/embed/--RChZevFgY?enablejsapi=1" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+
 
     <!-- Example prompts: these are real requests used to build this site -->
     <section class="section">
@@ -54,6 +66,7 @@
         </div>
         <p class="chart-result"><strong>About <span class="count" data-to="64">64</span>% less time</strong> with AI (2.5 hours instead of 7)</p>
     </section>
+    <p class="back-wrap"><a class="back" href="index.html">&larr; Back to home</a></p>
 </main>
 
 <!-- How this site was made: required by the final's AI rules -->
@@ -71,6 +84,30 @@
 
 <footer>Christopher Mitchell</footer>
 
-<script src="site.js?v=9"></script>
+<!-- Plays both videos at 2x speed (the fastest YouTube allows) -->
+<script>
+    function setUpTwoX(id) {
+        new YT.Player(id, {
+            events: {
+                onReady: function (event) {
+                    event.target.setPlaybackRate(2);
+                },
+                onStateChange: function (event) {
+                    if (event.data === YT.PlayerState.PLAYING &&
+                        event.target.getPlaybackRate() !== 2) {
+                        event.target.setPlaybackRate(2);
+                    }
+                }
+            }
+        });
+    }
+    function onYouTubeIframeAPIReady() {
+        setUpTwoX('video1');
+        setUpTwoX('video2');
+    }
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script src="site.js?v=11"></script>
 </body>
 </html>
