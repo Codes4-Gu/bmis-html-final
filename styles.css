@@ -593,3 +593,8 @@ footer {
 .subtitle + nav {
     margin-top: 16px;
 }
+
+/* centered back link (Solution Guide) */
+.back-wrap.center {
+    text-align: center;
+}
